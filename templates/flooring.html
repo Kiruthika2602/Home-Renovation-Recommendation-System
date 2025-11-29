@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flooring Options for Your Home</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: url("{{ url_for('static', filename='image/bg_image2.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        .flip-card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 300px;
+            height: 300px;
+            perspective: 1000px;
+            display: inline-block;
+            margin: 10px;
+            flex: 0 1 calc(33% - 20px);
+            box-sizing: border-box;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .flip-card-front {
+            background-color: #fff;
+        }
+        .flip-card-back {
+            background-color: #90d9e3;
+            transform: rotateY(180deg);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .flip-card-front img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Flooring For Your Home</h1>
+    </header>
+    <main>
+        <div class="description">
+            <h2>Choosing the Right Flooring</h2>
+            <p>Flooring plays a crucial role in your home's aesthetic and comfort. Explore various flooring options that suit your style and needs!</p>
+        </div>
+        <div class="flip-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/hardwoodflooring.jpeg') }}" alt="Hardwood Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>HARDWOOD FLOORING</h3>
+                        <p>Timeless and elegant, hardwood flooring adds warmth and beauty to any room. It is durable and can last for generations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/laminateflooring.jpeg') }}" alt="Laminate Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>LAMINATE FLOORING</h3>
+                        <p>An affordable alternative to hardwood, laminate flooring offers a similar look with added durability and easy maintenance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/carpetflooring.jpeg') }}" alt="Carpet Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>CARPET FLOORING</h3>
+                        <p>Carpets provide warmth and comfort underfoot, perfect for bedrooms and living areas. Available in various textures and colors.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/bambooflooring.jpeg') }}" alt="Bamboo Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>BAMBOO FLOORING</h3>
+                        <p>Eco-friendly and stylish, bamboo flooring is a sustainable option that offers strength and beauty, with a unique appearance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/stoneflooring.jpeg') }}" alt="Stone Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>STONE FLOORING</h3>
+                        <p>Durable and timeless, stone flooring adds a luxurious touch to any space. It is available in various types, including marble and granite.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/linoleumflooring.jpeg') }}" alt="Linoleum Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>LINOLIUM FLOORING</h3>
+                        <p>Linoleum is a natural and biodegradable option, available in a wide variety of colors and patterns, perfect for kitchens and bathrooms.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/terrazzoflooring.jpeg') }}" alt="Terrazzo Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>TERAZZO FLOORING</h3>
+                        <p>Terrazzo flooring offers a unique and customizable option, combining chips of marble, quartz, or glass for a stunning effect.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/rubberflooring.jpeg') }}" alt="Rubber Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>RUBBER FLOORING</h3>
+                        <p>Rubber flooring is slip-resistant and durable, ideal for high-traffic areas and gyms. It comes in various colors and styles.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/epoxyflooring.jpeg') }}" alt="Epoxy Flooring">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>EPOXY FLOORING</h3>
+                        <p>Epoxy flooring is a high-performance surface ideal for garages and commercial spaces, known for its durability and resistance to stains.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <a href="{{ url_for('suggestions') }}" style="color: white; text-decoration: none;">&larr; Back to Suggestions</a>
+        <p><center>&copy; 2024 Casa Spruce. All rights reserved.</center></p>
+    </footer>
+</body>
+</html>

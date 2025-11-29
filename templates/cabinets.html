@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinets for Your Home</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: url("{{ url_for('static', filename='image/bg_image2.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Center flip cards in the container */
+        }
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        .flip-card-container {
+            display: flex;
+            flex-wrap: wrap; /* Allow cards to wrap */
+            justify-content: center; /* Center flip cards in the container */
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 300px; /* Increased width */
+            height: 300px; /* Set height equal to width for square shape */
+            perspective: 1000px;
+            display: inline-block;
+            margin: 10px;
+            flex: 0 1 calc(33% - 20px); /* Each card takes up 1/3 of the container */
+            box-sizing: border-box; /* Ensure padding/margin doesn't affect width */
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex; /* Center content */
+            justify-content: center; /* Center content */
+            align-items: center; /* Center content */
+            text-align: center;
+        }
+        .flip-card-front {
+            background-color: #fff;
+        }
+        .flip-card-back {
+            background-color: #90d9e3;
+            transform: rotateY(180deg);
+            padding: 10px;
+            display: flex;
+            flex-direction: column; /* Align text vertically */
+            justify-content: center; /* Center content vertically */
+        }
+        .flip-card-front img {
+            width: 100%; /* Adjust to fit */
+            height: 100%; /* Adjust to fit */
+            border-radius: 10px;
+            object-fit: cover; /* Ensure square images maintain aspect ratio */
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cabinets for Your Home</h1>
+    </header>
+    <main>
+        <div class="description">
+            <h2>Stylish Cabinets for Every Room</h2>
+            <p>Cabinets not only offer functionality but also enhance the aesthetics of your space. Discover various cabinet styles that perfectly suit your home!</p>
+        </div>
+        <div class="flip-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabmodern.jpeg') }}" alt="Modern Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>MODERN CABINET</h3>
+                        <p>Sleek design with clean lines. Perfect for contemporary interiors.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabrustic.jpeg') }}" alt="Rustic Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>RUSTIC CABINET</h3>
+                        <p>Brings warmth and character to your space. Ideal for a cozy, farmhouse feel.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabtrad.jpeg') }}" alt="Traditional Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>TRADITIONAL CABINET</h3>
+                        <p>Classic design with elegant details. Timeless addition to any home.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabcont.jpeg') }}" alt="Contemporary Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>CONTEMPORY CABINET</h3>
+                        <p>Bold colors and unique shapes make this cabinet a statement piece.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabmin.jpg') }}" alt="Minimalist Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>MINIMALIST CABINET</h3>
+                        <p>Simplistic design that fits seamlessly into any room. Offers understated elegance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabvint.jpeg') }}" alt="Vintage Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>VINTAGE CABINET</h3>
+                        <p>Unique antique look with rich history. Adds charm and character to your decor.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabglass.jpeg') }}" alt="Glass Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>GLASS CABINET</h3>
+                        <p>Showcases your favorite items beautifully. Perfect for living rooms or dining areas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabmodu2.jpeg') }}" alt="Modular Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>MODULAR CABINET</h3>
+                        <p>Flexible and customizable to fit your unique space and storage needs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/cabcorn.jpeg') }}" alt="Corner Cabinet">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>CORNER CABINET</h3>
+                        <p>Maximizes corner spaces efficiently. Offers unique storage solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <a href="{{ url_for('furniture') }}" style="color: white; text-decoration: none;">&larr; Back to Furniture</a>
+        <p><center>&copy; 2024 Casa Spruce. All rights reserved.</center></p>
+    </footer>
+</body>
+</html>

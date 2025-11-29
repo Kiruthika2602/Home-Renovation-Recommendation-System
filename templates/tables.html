@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tables for Your Home</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: url("{{ url_for('static', filename='image/bg_image2.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        .flip-card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 300px;
+            height: 300px;
+            perspective: 1000px;
+            display: inline-block;
+            margin: 10px;
+            flex: 0 1 calc(33% - 20px);
+            box-sizing: border-box;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .flip-card-front {
+            background-color: #fff;
+        }
+        .flip-card-back {
+            background-color: #90d9e3;
+            transform: rotateY(180deg);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .flip-card-front img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tables for Your Home</h1>
+    </header>
+    <main>
+        <div class="description">
+            <h2>Stylish Tables for Every Room</h2>
+            <p>Tables are essential furniture pieces that serve both functional and aesthetic purposes. Explore various table styles that can enhance the look and feel of your home!</p>
+        </div>
+        <div class="flip-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/squaretable.jpeg') }}" alt="Square Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>SQUARE TABLE</h3>
+                        <p>A versatile and classic table shape, perfect for both dining and workspace needs. Its symmetrical design fits well in any room.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/glasstable.jpeg') }}" alt="Glass Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>GLASS TABLE</h3>
+                        <p>Elegant and modern, a glass table adds a touch of sophistication to any room. It can make spaces appear larger and more open.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/metaltable.jpeg') }}" alt="Metal Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>METAL TABLE</h3>
+                        <p>Durable and industrial, metal tables are perfect for contemporary interiors. They offer a sleek and sturdy surface for various uses.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/plastictable.jpeg') }}" alt="Plastic Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>PLASTIC TABLE</h3>
+                        <p>Lightweight and easy to clean, plastic tables are ideal for casual settings. They come in a variety of colors and designs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/Trestletable.jpeg') }}" alt="Trestle Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>TRESTLE TABLE</h3>
+                        <p>With a distinct base design, trestle tables are both functional and stylish. They offer ample legroom and can be used in various settings.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/woodtable.jpeg') }}" alt="Wood Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>WOOD TABLE</h3>
+                        <p>Timeless and sturdy, wood tables bring warmth and natural beauty to any room. They are versatile and come in various finishes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/circulartable.jpeg') }}" alt="Circular Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>CIRCULAR TABLE</h3>
+                        <p>Perfect for creating a cozy and intimate dining experience, circular tables fit well in smaller spaces and offer a unique aesthetic.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/tiletable.jpeg') }}" alt="Tile Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>TILE TABLE</h3>
+                        <p>Featuring a tiled surface, these tables are easy to clean and add a decorative touch to any room. They are perfect for kitchens and patios.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/marbletable.jpg') }}" alt="Marble Table">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>MARBLE TABLE</h3>
+                        <p>Luxurious and elegant, marble tables are a statement piece in any room. They offer a durable and beautiful surface.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <a href="{{ url_for('furniture') }}" style="color: white; text-decoration: none;">&larr; Back to Furniture</a>
+        <p><center>&copy; 2024 Casa Spruce. All rights reserved.</center></p>
+    </footer>
+    </body>
+</html>

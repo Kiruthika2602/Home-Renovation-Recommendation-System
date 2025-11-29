@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swings for Your Home</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: url("{{ url_for('static', filename='image/bg_image2.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Center flip cards in the container */
+        }
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        .flip-card-container {
+            display: flex;
+            flex-wrap: wrap; /* Allow cards to wrap */
+            justify-content: center; /* Center flip cards in the container */
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 300px; /* Increased width */
+            height: 300px; /* Set height equal to width for square shape */
+            perspective: 1000px;
+            display: inline-block;
+            margin: 10px;
+            flex: 0 1 calc(33% - 20px); /* Each card takes up 1/3 of the container */
+            box-sizing: border-box; /* Ensure padding/margin doesn't affect width */
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex; /* Center content */
+            justify-content: center; /* Center content */
+            align-items: center; /* Center content */
+            text-align: center;
+        }
+        .flip-card-front {
+            background-color: #fff;
+        }
+        .flip-card-back {
+            background-color:#90d9e3;
+            transform: rotateY(180deg);
+            padding: 10px;
+            display: flex;
+            flex-direction: column; /* Align text vertically */
+            justify-content: center; /* Center content vertically */
+        }
+        .flip-card-front img {
+            width: 100%; /* Adjust to fit */
+            height: 100%; /* Adjust to fit */
+            border-radius: 10px;
+            object-fit: cover; /* Ensure square images maintain aspect ratio */
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Swings for Your Home</h1>
+    </header>
+    <main>
+        <div class="description">
+            <h2>Enhance Your Space with Swings</h2>
+            <p>Swings bring a unique charm to your home, offering relaxation and style. Explore various types of swings to find the perfect fit for your indoor or outdoor space!</p>
+        </div>
+        <div class="flip-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/swhammock.jpeg') }}" alt="Hammock">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>HAMMOCK SWING</h3>
+                        <p>Provides a cozy spot to unwind. Calms the mind with gentle swaying. Fits in small areas easily.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/swpatio.jpeg') }}" alt="Patio Swing">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>PATIO SWING</h3>
+                        <p>Being outdoors boosts mental well-being.Comfortable.Offers a cozy, inviting place to sit.Can be used for reading, napping, or socializing.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/swbasket.jpeg') }}" alt="Basket Swing">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>BASKET SWING</h3>
+                        <p>Perfect for cozy, small spaces. Adds a trendy and chic look to your decor. Provides a cozy, enclosed seating experience.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/swwood.jpeg') }}" alt="Wooden Swing">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>WOODEN SWING</h3>
+                        <p>Offers seating without taking up much floor space. A fun, playful alternative to traditional chairs. Ideal for reading, thinking, or meditating quietly.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/swsling.jpeg') }}" alt="Sling Swing">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>SLING SWING</h3>
+                        <p>Offering modern design and comfort, sling swings are perfect for contemporary spaces.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/swegg.jpeg') }}" alt="Egg Swing">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>EGG SWING</h3>
+                        <p>Brings a chic, sculptural element to your space.Provides a cozy, semi-enclosed seating area.Acts as a focal point, enhancing the room’s aesthetic.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/swsofa.jpeg') }}" alt="Sofa Swing">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>SOFA SWING</h3>
+                        <p>Combines sofa comfort with a playful swing. Ideal for lounging or napping.Sturdy frame with plush cushioning.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/porchswing.jpeg') }}" alt="Porch Swing">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>PORCH SWING</h3>
+                        <p>Evokes a classic, homey feel reminiscent of simpler times. Can be painted or accessorized to match your style.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/seatswing.jpeg') }}" alt="Ceiling Swing">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>SEAT SWING </h3>
+                        <p>ften made of durable, easy-to-clean materials. Easy to move and reposition as needed.Adds a distinct, modern aesthetic to your home decor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <a href="{{ url_for('furniture') }}" style="color: white; text-decoration: none;">&larr; Back to Furniture</a>
+        <p><center>&copy; 2024 Casa Spruce. All rights reserved.</center></p>
+    </footer>
+</body>
+</html>

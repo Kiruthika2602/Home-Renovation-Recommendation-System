@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furniture</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #55a7ac;
+            padding: 10px 20px;
+            color: white;
+        }
+        .top-bar img {
+            height: 50px;
+        }
+        .top-bar h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+        .search-bar {
+            display: flex;
+            align-items: center;
+        }
+        .search-bar input[type="text"] {
+            padding: 5px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        .search-bar button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            background-color: #74cdd7;
+            color: white;
+            cursor: pointer;
+        }
+        header {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+        header img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            object-fit: cover;
+            animation: slider 6s infinite;
+        }
+        @keyframes slider {
+            0% { opacity: 1; }
+            25% { opacity: 0; }
+            50% { opacity: 0; }
+            75% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        @keyframes slider2 {
+            0% { opacity: 0; }
+            25% { opacity: 1; }
+            50% { opacity: 1; }
+            75% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+        header img:nth-child(2) { animation: slider2 9s infinite; }
+        header img:nth-child(3) { animation: slider2 9s infinite; animation-delay: 2s; }
+        header img:nth-child(4) { animation: slider2 9s infinite; animation-delay: 4s; }
+        header img:nth-child(5) { animation: slider2 9s infinite; animation-delay: 6s; }
+        header img:nth-child(6) { animation: slider2 9s infinite; animation-delay: 8s; }
+        header img:nth-child(7) { animation: slider2 9s infinite; animation-delay: 10s; }
+
+        .container {
+            margin: 20px auto;
+            width: 90%;
+            max-width: 1200px;
+        }
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .item:nth-child(odd) {
+            flex-direction: row-reverse; /* Image on the right for odd items */
+        }
+        .item img {
+            width: 400px; /* Set fixed width for images */
+            height: 300px; /* Set fixed height for images */
+            object-fit: cover; /* Maintain aspect ratio and cover the area */
+            border-radius: 8px;
+            margin-right: 20px; /* Space between image and text */
+        }
+        .item div {
+            width: 50%;
+            padding: 20px;
+        }
+        h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        p {
+            font-size: 16px;
+            color: #555;
+        }
+        .explore-button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            background-color: #55a7ac;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .explore-button:hover {
+            background-color: #74cdd7;
+        }
+        footer {
+            text-align: center;
+            background-color: #55a7ac;
+            color: white;
+            padding: 40px 20px;
+        }
+        footer .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        footer .footer-section {
+            flex: 1;
+            margin: 10px;
+            min-width: 200px;
+        }
+        footer .footer-section h3 {
+            border-bottom: 1px solid white;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        footer .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        footer .footer-section ul li {
+            margin: 5px 0;
+        }
+        footer .footer-section ul li a {
+            color: #bbb;
+            text-decoration: none;
+        }
+        footer .footer-section ul li a:hover {
+            color: white;
+        }
+        footer .subscribe {
+            display: flex;
+        }
+        footer .subscribe input[type="email"] {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+        }
+        footer .subscribe button {
+            padding: 10px;
+            background-color: #55a7ac;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            color: white;
+            cursor: pointer;
+        }
+        footer .social-media {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        footer .social-media a {
+            color: white;
+            margin: 0 10px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" alt="CASA SPRUCE Logo">
+            <h1>CASA SPRUCE</h1>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+            <button>Search</button>
+        </div>
+    </div>
+
+    <header>
+        <img src="{{ url_for('static', filename='image/swingan.avif') }}" alt="Swing">
+        <img src="{{ url_for('static', filename='image/cabinet.avif') }}" alt="Cabinet">
+        <img src="{{ url_for('static', filename='image/chairan.avif') }}" alt="Chair">
+        <img src="{{ url_for('static', filename='image/tablean2.avif') }}" alt="Table">
+        <img src="{{ url_for('static', filename='image/bed.avif') }}" alt="Bed">
+        <img src="{{ url_for('static', filename='image/fittedward.jpeg') }}" alt="Wardrobe">
+    </header>
+
+    <div class="container">
+        <div class="item">
+            <img src="{{ url_for('static', filename='image/porchswing.jpeg') }}" alt="Swing">
+            <div>
+                <h2>Swing</h2>
+                <p>A swing adds a playful touch to your home, perfect for relaxing indoors or outdoors. Whether it’s a hanging chair in the living room or a traditional porch swing, this piece brings a sense of leisure and nostalgia. </p>
+                <a href="{{ url_for('swings') }}" class="explore-button">Explore More</a>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{{ url_for('static', filename='image/shakercabinet.jpeg') }}" alt="Cabinet">
+            <div>
+                <h2>Cabinet</h2>
+                <p>Cabinets are versatile storage solutions that can help organize your home while adding style. From kitchen cabinets to display cabinets, they come in various designs to suit your needs. A well-designed cabinet not only maximizes space but also contributes to the room's aesthetic.</p>
+                <a href="{{ url_for('cabinets') }}" class="explore-button">Explore More</a>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{{ url_for('static', filename='image/BergereChair.jpeg') }}" alt="Chair">
+            <div>
+                <h2>Chair</h2>
+                <p>From accent chairs to ergonomic office chairs, they provide comfort and support for various activities, whether it’s reading, working, or dining. Consider materials and styles that complement your existing decor, and opt for chairs that offer both comfort and visual appeal.</p>
+                <a href="{{ url_for('chairs') }}" class="explore-button">Explore More</a>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{{ url_for('static', filename='image/squaretable.jpeg') }}" alt="Table">
+            <div>
+                <h2>Dining Table</h2>
+                <p>A well-chosen table not only provides functionality for meals, work, or gatherings but also enhances the overall style of the room. Materials like wood, glass, or metal can create a distinct look depending on your home’s design theme.</p>
+                <a href="{{ url_for('tables') }}" class="explore-button">Explore More</a>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{{ url_for('static', filename='image/divanbed.jpg') }}" alt="Bed">
+            <div>
+                <h2>Bed</h2>
+                <p>Modern beds come in various styles, including platform, canopy, and upholstered designs, offering options to fit any aesthetic. Investing in a quality mattress can greatly enhance your sleeping experience, ensuring you wake up refreshed and ready to take on the day.</p>
+                <a href="{{ url_for('beds') }}" class="explore-button">Explore More</a>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{{ url_for('static', filename='image/fittedward.jpeg') }}" alt="Wardrobe">
+            <div>
+                <h2>Wardrobe</h2>
+                <p>A wardrobe is essential for keeping your clothing and accessories organized. Available in numerous styles and sizes, wardrobes can serve as a statement piece in your bedroom or dressing area.</p>
+                <a href="{{ url_for('wardrobes') }}" class="explore-button">Explore More</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <a href="{{ url_for('suggestions') }}" style="color: white; text-decoration: none;">&larr; Back to Suggestions</a>
+        <p><center>&copy; 2024 Casa Spruce. All rights reserved.</center></p>
+    </footer>
+</body>
+</html>

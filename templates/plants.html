@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plants for Your Home</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: url("{{ url_for('static', filename='image/bg_image2.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Center flip cards in the container */
+        }
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        .flip-card-container {
+            display: flex;
+            flex-wrap: wrap; /* Allow cards to wrap */
+            justify-content: center; /* Center flip cards in the container */
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 300px; /* Increased width */
+            height: 300px; /* Set height equal to width for square shape */
+            perspective: 1000px;
+            display: inline-block;
+            margin: 10px;
+            flex: 0 1 calc(33% - 20px); /* Each card takes up 1/3 of the container */
+            box-sizing: border-box; /* Ensure padding/margin doesn't affect width */
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex; /* Center content */
+            justify-content: center; /* Center content */
+            align-items: center; /* Center content */
+            text-align: center;
+        }
+        .flip-card-front {
+            background-color: #fff;
+        }
+        .flip-card-back {
+            background-color: #90d9e3;
+            transform: rotateY(180deg);
+            padding: 10px;
+            display: flex;
+            flex-direction: column; /* Align text vertically */
+            justify-content: center; /* Center content vertically */
+        }
+        .flip-card-front img {
+            width: 100%; /* Adjust to fit */
+            height: 100%; /* Adjust to fit */
+            border-radius: 10px;
+            object-fit: cover; /* Ensure square images maintain aspect ratio */
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1> Plants for Your Home</h1>
+    </header>
+    <main>
+        <div class="description">
+            <h2>Keeping Plants at Home</h2>
+            <p>Plants not only enhance the aesthetic of your living space but also contribute to a healthier environment by improving air quality. Here are some great options for your home!</p>
+        </div>
+        <div class="flip-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/Aloeplant.jpg') }}" alt="Aloe Vera">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>ALOE VERA</h3>
+                        <p>Botanical Name: Aloe vera.</p>
+                        <p>The gel inside aloe vera leaves is a natural moisturizer. It is used in skincare routines to hydrate the skin, reduce inflammation, and soothe dry or irritated areas. Having the plant at home provides instant access to fresh gel, free of additives.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/arecapalmplant.jpg') }}" alt="Areca Palm">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>ARECA PALM</h3>
+                        <p>Botanical Name: Dypsis lutescens</p>
+                        <p>By increasing humidity and purifying the air, the Areca palm can reduce the impact of indoor allergens such as dust and mold, helping to alleviate symptoms like dry throat, nasal irritation, and itchy eyes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/ArrowheadPlant.jpg') }}" alt="Arrowhead">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>ARROWHEAD</h3>
+                        <p>Botanical Name: Syngonium podophyllum</p>
+                        <p>The plant’s lush green foliage and steady growth bring a sense of calm and natural beauty to indoor spaces. It thrives in various light levels, making it suitable for different rooms, from dim corners to brightly lit spaces.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/Bambooplant.jpg') }}" alt="Bamboo Plant">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>BAMBOO PLANT</h3>
+                        <p>Botanical Name: Dracaena sanderiana</p>
+                        <p>Lucky bamboo is associated with Feng Shui principles and is believed to bring good fortune, wealth, and prosperity to the home. The number of stalks in a bamboo arrangement is said to carry different meanings, with specific numbers symbolizing love, health, and luck.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/Crotonplant.jpg') }}" alt="Croton Plant">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>CROTON PLANT</h3>
+                        <p>Botanical Name: Codiaeum variegatum</p>
+                        <p>Crotons in living spaces have been shown to reduce stress and create a calming effect. Its lush foliage and vibrant colors create an inspiring ambiance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/pothosplant.jpeg') }}" alt="Pothos">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>POTHOS PLANT</h3>
+                        <p>Botanical Name: Epipremnum aureum</p>
+                        <p>Pothos plants are known for their air-purifying qualities, and their heart-shaped leaves add a touch of elegance to any space. They thrive in low light and require minimal care, making them perfect for beginners.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/pothosplant.jpeg') }}" alt="Pothos">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>SPIDER PLANT</h3>
+                        <p>Botanical Name:Chlorophytum comosum</p>
+                        <p> It releases oxygen even at night, making it ideal for improving air quality in bedrooms, promoting better sleep and overall well-being. Its adaptability to different lighting conditions and low-maintenance care make it an effortless yet beneficial addition to any home</p>
+                    </div>
+                </div>
+            </div> <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/rubberplant.jpg') }}" alt="Rubber">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>RUBBER PLANT</h3>
+                        <p>Botanical Name: Ficus elastica</p>
+                        <p>It naturally purifies air  qualities combined with its striking appearance make the rubber plant a great choice for improving both the aesthetic and air quality of your home.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/peacelilly.jpeg') }}" alt="Peacelilly">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>PEACELILLY PLANT</h3>
+                        <p>Botanical Name: Spathiphyllum </p>
+                        <p>Peace Lilies are excellent at filtering toxins from the air. They can remove harmful substances like formaldehyde, benzene, ammonia, and carbon monoxide, making the indoor environment healthier.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <a href="{{ url_for('suggestions') }}" style="color: white; text-decoration: none;">&larr; Back to Suggestions</a>
+        <p><center>&copy; 2024 Casa Spruce. All rights reserved.</center></p>
+    </footer>
+</body>
+</html>

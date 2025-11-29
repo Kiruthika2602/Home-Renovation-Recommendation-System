@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beds for Your Home</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: url("{{ url_for('static', filename='image/bg_image3.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        .flip-card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 300px;
+            height: 300px;
+            perspective: 1000px;
+            display: inline-block;
+            margin: 10px;
+            flex: 0 1 calc(33% - 20px);
+            box-sizing: border-box;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .flip-card-front {
+            background-color: #fff;
+        }
+        .flip-card-back {
+            background-color: #90d9e3;
+            transform: rotateY(180deg);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .flip-card-front img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1> Beds for Your Home</h1>
+    </header>
+    <main>
+        <div class="description">
+            <h2>Comfortable Beds for a Good Night's Sleep</h2>
+            <p>Beds are the centerpiece of any bedroom, offering comfort and style. Explore a variety of bed types to find the perfect fit for your home!</p>
+        </div>
+        <div class="flip-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/bookcasebed.jpg') }}" alt="Bookcase Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>BOOKCASE BED</h3>
+                        <p>A bed with built-in storage for books and decor, ideal for maximizing space while keeping your bedroom tidy.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/convertiblebed.jpg') }}" alt="Convertible Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>CONVERTIBLE BED</h3>
+                        <p>This versatile bed can transform into different styles, perfect for adapting to your changing needs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/daybed.jpg') }}" alt="Day Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>DAY BED</h3>
+                        <p>Ideal for lounging during the day and sleeping at night, a day bed combines the comfort of a sofa with the functionality of a bed.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/divanbed.jpg') }}" alt="Divan Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>DIVAN BED</h3>
+                        <p>A divan bed consists of a sturdy base and mattress, providing a minimalist look and great support.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/futonbed.jpg') }}" alt="Futon Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>FUTON BED</h3>
+                        <p>This multi-functional bed can be easily converted from a sofa to a sleeping space, perfect for smaller homes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/murphybed.jpg') }}" alt="Murphy Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>MURPHY BED</h3>
+                        <p>Also known as a wall bed, this design folds up into a wall cabinet, maximizing floor space in small rooms.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/twinbed.jpg') }}" alt="Twin Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>TWIN BED</h3>
+                        <p>A twin bed is a compact size, great for kids' rooms or guest bedrooms, providing comfortable sleep without taking up much space.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/waterbed.jpg') }}" alt="Water Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>WATER BED</h3>
+                        <p>Offering unique comfort and support, water beds adjust to your body's shape and temperature, making sleep relaxing.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/doubledeckerbed.jpeg') }}" alt="Double Decker Bed">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>DOUBLE DECKER BED</h3>
+                        <p>Perfect for siblings or sleepovers, double decker beds feature two beds stacked on top of each other, saving space.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <a href="{{ url_for('furniture') }}" style="color: white; text-decoration: none;">&larr; Back to Furniture</a>
+        <p><center>&copy; 2024 CASA SPRUCE. All rights reserved.</center></p>
+    </footer>
+</body>
+</html>

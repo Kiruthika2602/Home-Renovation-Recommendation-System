@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wardrobes for Your Home</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: url("{{ url_for('static', filename='image/bg_image3.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        .flip-card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 300px;
+            height: 300px;
+            perspective: 1000px;
+            display: inline-block;
+            margin: 10px;
+            flex: 0 1 calc(33% - 20px);
+            box-sizing: border-box;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .flip-card-front {
+            background-color: #fff;
+        }
+        .flip-card-back {
+            background-color: #90d9e3;
+            transform: rotateY(180deg);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .flip-card-front img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #55a7ac, #55a7ac);
+            color: white;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Wardrobes for Your Home</h1>
+    </header>
+    <main>
+        <div class="description">
+            <h2>Stylish Wardrobes for Organized Living</h2>
+            <p>Wardrobes are essential for keeping your space organized and adding style to your room. Discover various designs to suit your needs!</p>
+        </div>
+        <div class="flip-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/blackward.jpeg') }}" alt="Black Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>BLACK WARDROBE</h3>
+                        <p>A sleek and modern wardrobe that adds a touch of sophistication to any room while providing ample storage.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/bespokeward.jpeg') }}" alt="Bespoke Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>BESPOKE WARDROBE</h3>
+                        <p>Custom-made wardrobes tailored to your space and style, ensuring a perfect fit for your home.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/doubleward.jpeg') }}" alt="Double Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>DOUBLE WARDROBE</h3>
+                        <p>Spacious and functional, this wardrobe features two sections for optimal organization and storage.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/drawward.jpeg') }}" alt="Drawer Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>DRAWER WARDROBE</h3>
+                        <p>A practical design with drawers for easy access to smaller items, helping you keep everything organized.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/fittedwa.jpeg') }}" alt="Fitted Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>FITTED WARDROBE</h3>
+                        <p>Designed to fit seamlessly into your space, offering a custom look while maximizing storage potential.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/glassward.jpeg') }}" alt="Glass Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>GLASS WARDROBE</h3>
+                        <p>Featuring glass doors that add a modern touch while showcasing your belongings beautifully.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/loftward.jpeg') }}" alt="Loft Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>LOFT WARDROBE</h3>
+                        <p>Perfect for maximizing vertical space, this wardrobe is designed for smaller rooms without compromising on style.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/smallward.jpeg') }}" alt="Small Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>SMALL WARDROBE</h3>
+                        <p>An ideal solution for compact spaces, providing essential storage without taking up too much room.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="{{ url_for('static', filename='image/openward.jpeg') }}" alt="Open Wardrobe">
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>OPEN WARDROBE</h3>
+                        <p>A stylish alternative that offers easy access to your clothing and accessories while maintaining an airy feel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <a href="{{ url_for('furniture') }}" style="color: white; text-decoration: none;">&larr; Back to Furniture</a>
+        <p><center>&copy; 2024 CASA SPRUCE. All rights reserved.</center></p>
+    </footer>
+</body>
+</html>
